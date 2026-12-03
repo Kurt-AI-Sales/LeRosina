@@ -15,175 +15,214 @@
       --kurt-sage: #4E7A68;
       --kurt-sage-dark: #3D6354;
       --kurt-sage-soft: #E8F0EC;
+      --kurt-copper: #A65A17;
     }
     * { box-sizing: border-box; }
     body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--kurt-bg); padding: 18px; color: var(--kurt-ink); margin: 0; }
-    .wrap { max-width: 1060px; margin: 0 auto; background: var(--kurt-surface); border-radius: 24px; overflow: hidden; border: 1px solid var(--kurt-border); box-shadow: 0 20px 40px rgba(28, 36, 48, 0.08); }
-    .header-bar { background: var(--kurt-ink); color: var(--kurt-bg); padding: 26px 28px; border-bottom: 4px solid var(--kurt-sage); }
+    .wrap { max-width: 1140px; margin: 0 auto; background: var(--kurt-surface); border-radius: 24px; overflow: hidden; border: 1px solid var(--kurt-border); box-shadow: 0 20px 40px rgba(28, 36, 48, 0.08); }
+    .header-bar { background: var(--kurt-ink); color: var(--kurt-bg); padding: 26px 28px; border-bottom: 4px solid var(--kurt-sage); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
     h1 { font-family: 'Plus Jakarta Sans', sans-serif; margin: 0 0 4px; color: #FFFFFF; font-size: 22px; font-weight: 800; }
     .sub { color: #CBD5E1; margin: 0; font-size: 13px; }
+    .kpi-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .kpi-pill { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); color: #E8F0EC; padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; }
     .inner { padding: 24px 28px; }
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; text-align: left; font-size: 13px; }
     thead tr { background: var(--kurt-bg); color: var(--kurt-ink-muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; }
-    th, td { padding: 12px 10px; border-bottom: 1px solid var(--kurt-border); }
-    .badge-in { background: var(--kurt-sage-soft); color: var(--kurt-sage-dark); border: 1px solid rgba(78, 122, 104, 0.35); padding: 4px 8px; border-radius: 8px; font-weight: 700; white-space: nowrap; display: inline-block; }
-    .badge-out { background: var(--kurt-bg); color: var(--kurt-ink); border: 1px solid var(--kurt-border); padding: 4px 8px; border-radius: 8px; font-weight: 700; white-space: nowrap; display: inline-block; }
+    th, td { padding: 13px 11px; border-bottom: 1px solid var(--kurt-border); vertical-align: middle; }
+    tbody tr:hover { background: #FAF9F6; }
+    .date-main { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 13px; color: var(--kurt-ink); white-space: nowrap; }
+    .date-sub { font-size: 11.5px; color: var(--kurt-ink-muted); margin-top: 3px; white-space: nowrap; }
+    .guest-name { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 13.5px; color: var(--kurt-ink); }
     .guests { color: var(--kurt-sage-dark); font-weight: 700; font-size: 12px; display: block; margin-top: 2px; }
     .meta { color: var(--kurt-ink-muted); font-size: 11px; }
-    .express { background: #fdf8f6; }
-    .tag-express { color: #b91c1c; font-weight: 700; white-space: nowrap; }
-    .tag-std { color: var(--kurt-sage-dark); font-weight: 600; white-space: nowrap; }
-    .clean-ok { background: var(--kurt-sage-soft); color: var(--kurt-sage-dark); padding: 4px 8px; border-radius: 8px; font-weight: 700; font-size: 11px; white-space: nowrap; display: inline-block; }
-    .clean-todo { background: var(--kurt-bg); color: var(--kurt-ink); border: 1px solid var(--kurt-border); padding: 4px 8px; border-radius: 8px; font-weight: 700; font-size: 11px; white-space: nowrap; display: inline-block; }
-    .comment { background: var(--kurt-bg); color: var(--kurt-ink); border-radius: 8px; }
-    .note-box { margin-top: 20px; padding: 16px 18px; background: var(--kurt-bg); border-left: 4px solid var(--kurt-sage); border-radius: 0 14px 14px 0; font-size: 12.5px; color: var(--kurt-ink); line-height: 1.65; }
+    .phone-btn { display: inline-flex; align-items: center; gap: 5px; background: var(--kurt-sage-soft); color: var(--kurt-sage-dark); border: 1px solid rgba(78, 122, 104, 0.35); padding: 6px 10px; border-radius: 10px; font-weight: 700; font-size: 12px; text-decoration: none; white-space: nowrap; transition: all 0.15s ease; }
+    .phone-btn:hover { background: var(--kurt-sage); color: #FFFFFF; }
+    .slot-tight { background: #FDF3EB; color: var(--kurt-copper); border: 1px solid rgba(166, 90, 23, 0.35); padding: 5px 9px; border-radius: 9px; font-weight: 700; font-size: 11.5px; white-space: nowrap; display: inline-block; }
+    .slot-flex { background: var(--kurt-sage-soft); color: var(--kurt-sage-dark); border: 1px solid rgba(78, 122, 104, 0.3); padding: 5px 9px; border-radius: 9px; font-weight: 700; font-size: 11.5px; white-space: nowrap; display: inline-block; }
+    .clean-ok { background: var(--kurt-sage-soft); color: var(--kurt-sage-dark); padding: 5px 9px; border-radius: 9px; font-weight: 700; font-size: 11.5px; white-space: nowrap; display: inline-block; }
+    .clean-todo { background: var(--kurt-bg); color: var(--kurt-ink); border: 1px solid var(--kurt-border); padding: 5px 9px; border-radius: 9px; font-weight: 700; font-size: 11.5px; white-space: nowrap; display: inline-block; }
+    .comment { color: var(--kurt-ink); font-size: 12.5px; line-height: 1.5; max-width: 280px; }
+    .note-box { margin-top: 22px; padding: 16px 18px; background: var(--kurt-bg); border-left: 4px solid var(--kurt-sage); border-radius: 0 14px 14px 0; font-size: 12.5px; color: var(--kurt-ink); line-height: 1.65; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="header-bar">
-      <h1>🏔️ Planning Conciergerie — Le Rosina (La Rosière 1850)</h1>
-      <p class="sub">Résidence Le Valaisan 1 · Apt 004 (Rez-de-jardin) · 147 Rue des Bouquetins · 5 couchages max</p>
+      <div>
+        <h1>🏔️ Feuille de Route Conciergerie — Le Rosina</h1>
+        <p class="sub">Résidence Le Valaisan 1 · Apt 004 (Rez-de-jardin) · 147 Rue des Bouquetins, La Rosière 1850</p>
+      </div>
+      <div class="kpi-pills">
+        <span class="kpi-pill">🛏️ 5 couchages max</span>
+        <span class="kpi-pill">🔑 Départ 10h · Arrivée 15h–16h</span>
+      </div>
     </div>
     <div class="inner">
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>📥 Entrée (Check-in)</th>
-              <th>📤 Sortie (Check-out)</th>
-              <th>Voyageur & Couchages</th>
-              <th>🧹 Ménage</th>
-              <th>Timing Rotation</th>
-              <th>💬 Consignes Propriétaire</th>
+              <th>📅 Séjour (Arrivée → Départ)</th>
+              <th>👤 Voyageur & Couchages</th>
+              <th>📞 Téléphone</th>
+              <th>🧹 Ménage & Linge</th>
+              <th>⏱️ Créneau Ménage (Sortie)</th>
+              <th>💬 Consignes Terrain</th>
             </tr>
           </thead>
           <tbody>
-            <tr class="express">
-              <td><span class="badge-in">📥 2026-12-19 (15:00)</span></td>
-              <td><span class="badge-out">📤 2026-12-26 (10:00)</span></td>
+            <tr>
               <td>
-                <strong>Stéphanie Larosière</strong>
-                <span class="guests">🛏️ 2 adultes, 2 enfants (4 pers.)</span>
-                <span class="meta">Airbnb · 📞 +33 6 22 06 03 86</span>
+                <div class="date-main">Sam. 19 déc. → Sam. 26 déc.</div>
+                <div class="date-sub">7 nuits · Arrivée 15h00 · Départ 10h00</div>
               </td>
-              <td><span class="clean-ok">✅ Facturé (Airbnb 83€)</span></td>
-              <td><span class="tag-express">⚡ Rotation express 26/12</span></td>
-              <td class="comment">💬 Lille · 2 mamans + 2 filles (13 et 10 ans, 1ère fois ski) · Départ 26/12 même jour que Muriel Girod</td>
+              <td>
+                <div class="guest-name">Stéphanie Larosière</div>
+                <span class="guests">🛏️ 2 adultes, 2 enfants (4 pers.)</span>
+                <span class="meta">Airbnb · Lille</span>
+              </td>
+              <td><a href="tel:+33622060386" class="phone-btn">📞 06 22 06 03 86</a></td>
+              <td><span class="clean-ok">✅ Inclus (Airbnb)</span></td>
+              <td><span class="slot-tight">⚡ Même jour : 10h00 → 16h00</span></td>
+              <td class="comment">2 mamans + 2 filles (13 & 10 ans, 1ère fois ski). Enchaînement le 26/12 avec Muriel Girod.</td>
             </tr>
 
-            <tr class="express">
-              <td><span class="badge-in">📥 2026-12-26 (16:00)</span></td>
-              <td><span class="badge-out">📤 2027-01-02 (10:00)</span></td>
+            <tr>
               <td>
-                <strong>Muriel Girod (Direct)</strong>
+                <div class="date-main">Sam. 26 déc. → Sam. 02 janv.</div>
+                <div class="date-sub">7 nuits · Arrivée 16h00 · Départ 10h00</div>
+              </td>
+              <td>
+                <div class="guest-name">Muriel Girod</div>
                 <span class="guests">🛏️ Famille (jusqu'à 5 pers.)</span>
-                <span class="meta">Location Directe · 📞 +33 7 80 15 14 47</span>
+                <span class="meta">Location Directe</span>
               </td>
-              <td><span class="clean-ok">✅ Facturé / Inclus contrat</span></td>
-              <td><span class="tag-express">⚡ Rotation express 26/12</span></td>
-              <td class="comment">💬 Contrat direct signé (draps, serviettes & ménage compris · caution 500€) · Accueil concierge 16h-19h</td>
+              <td><a href="tel:+33780151447" class="phone-btn">📞 07 80 15 14 47</a></td>
+              <td><span class="clean-ok">✅ Draps + Ménage inclus</span></td>
+              <td><span class="slot-flex">🌿 Souple (libre jusqu'au 16/01)</span></td>
+              <td class="comment">Accueil physique 16h–19h · Draps & serviettes fournis · Caution 500 €.</td>
             </tr>
 
-            <tr class="express">
-              <td><span class="badge-in">📥 2027-01-16 (15:00)</span></td>
-              <td><span class="badge-out">📤 2027-01-29 (10:00)</span></td>
+            <tr>
               <td>
-                <strong>Gwenaelle Rocaboy</strong>
+                <div class="date-main">Sam. 16 janv. → Ven. 29 janv.</div>
+                <div class="date-sub">13 nuits · Arrivée 15h00 · Départ 10h00</div>
+              </td>
+              <td>
+                <div class="guest-name">Gwenaelle Rocaboy</div>
                 <span class="guests">🛏️ 2 adultes (2 pers.)</span>
-                <span class="meta">Airbnb · 📞 +33 6 64 40 02 95</span>
+                <span class="meta">Airbnb · Fouesnant</span>
               </td>
-              <td><span class="clean-ok">✅ Facturé (Airbnb 83€)</span></td>
-              <td><span class="tag-express">⚡ Rotation express 29/01</span></td>
-              <td class="comment">💬 Fouesnant · Long séjour 13 nuits · Départ le 29/01 (rotation express Pennec)</td>
+              <td><a href="tel:+33664400295" class="phone-btn">📞 06 64 40 02 95</a></td>
+              <td><span class="clean-ok">✅ Inclus (Airbnb)</span></td>
+              <td><span class="slot-tight">⚡ Même jour : 10h00 → 15h00</span></td>
+              <td class="comment">Long séjour 13 nuits · Départ vendredi 29/01 (suivant arrive le même jour à 15h).</td>
             </tr>
 
-            <tr class="express">
-              <td><span class="badge-in">📥 2027-01-29 (15:00)</span></td>
-              <td><span class="badge-out">📤 2027-02-05 (10:00)</span></td>
+            <tr>
               <td>
-                <strong>Nolwen Pennec</strong>
-                <span class="guests">🛏️ 4 adultes (2 couples de retraités)</span>
-                <span class="meta">Airbnb · 📞 +33 6 64 34 55 19</span>
+                <div class="date-main">Ven. 29 janv. → Ven. 05 févr.</div>
+                <div class="date-sub">7 nuits · Arrivée 15h00 · Départ 10h00</div>
               </td>
-              <td><span class="clean-ok">✅ Facturé (Airbnb 83€)</span></td>
-              <td><span class="tag-express">⚡ Rotation express 29/01</span></td>
-              <td class="comment">💬 Trégourez · 2 couples de retraités (4 adultes) · Arrivée le jour du départ Rocaboy</td>
+              <td>
+                <div class="guest-name">Nolwen Pennec</div>
+                <span class="guests">🛏️ 4 adultes (2 couples)</span>
+                <span class="meta">Airbnb · Trégourez</span>
+              </td>
+              <td><a href="tel:+33664345519" class="phone-btn">📞 06 64 34 55 19</a></td>
+              <td><span class="clean-ok">✅ Inclus (Airbnb)</span></td>
+              <td><span class="slot-flex">🌿 24h de battement (libre 05/02)</span></td>
+              <td class="comment">2 couples de retraités (préparer chambre double + lits superposés).</td>
             </tr>
 
-            <tr class="express">
-              <td><span class="badge-in">📥 2027-02-06 (15:00)</span></td>
-              <td><span class="badge-out">📤 2027-02-13 (10:00)</span></td>
+            <tr>
               <td>
-                <strong>Anne Odelot</strong>
+                <div class="date-main">Sam. 06 févr. → Sam. 13 févr.</div>
+                <div class="date-sub">7 nuits · Arrivée 15h00 · Départ 10h00</div>
+              </td>
+              <td>
+                <div class="guest-name">Anne Odelot</div>
                 <span class="guests">🛏️ 2 adultes, 2 enfants (4 pers.)</span>
-                <span class="meta">Airbnb · 📞 +33 6 67 67 00 35</span>
+                <span class="meta">Airbnb</span>
               </td>
-              <td><span class="clean-ok">✅ Facturé (Airbnb 83€)</span></td>
-              <td><span class="tag-express">⚡ Rotation express 13/02</span></td>
-              <td class="comment">💬 Vacances février · Départ le 13/02 même jour que arrivée Martin Jecks</td>
+              <td><a href="tel:+33667670035" class="phone-btn">📞 06 67 67 00 35</a></td>
+              <td><span class="clean-ok">✅ Inclus (Airbnb)</span></td>
+              <td><span class="slot-tight">⚡ Même jour : 10h00 → 15h00</span></td>
+              <td class="comment">Vacances scolaires · Enchaînement le 13/02 avec famille Martin Jecks (5 pers.).</td>
             </tr>
 
-            <tr class="express">
-              <td><span class="badge-in">📥 2027-02-13 (15:00)</span></td>
-              <td><span class="badge-out">📤 2027-02-20 (10:00)</span></td>
+            <tr>
               <td>
-                <strong>Martin Jecks</strong>
-                <span class="guests">🛏️ 2 adultes, 3 enfants (5 pers. - Max)</span>
-                <span class="meta">Airbnb · 📞 +44 7904 005537</span>
+                <div class="date-main">Sam. 13 févr. → Sam. 20 févr.</div>
+                <div class="date-sub">7 nuits · Arrivée 15h00 · Départ 10h00</div>
               </td>
-              <td><span class="clean-ok">✅ Facturé (Airbnb 83€)</span></td>
-              <td><span class="tag-express">⚡ Rotation express 13/02 & 20/02</span></td>
-              <td class="comment">💬 Famille UK · 5 couchages complets requis · Rotation express 13/02 et 20/02</td>
+              <td>
+                <div class="guest-name">Martin Jecks</div>
+                <span class="guests">🛏️ 2 adultes, 3 enfants (5 pers. Max)</span>
+                <span class="meta">Airbnb · Famille UK</span>
+              </td>
+              <td><a href="tel:+447904005537" class="phone-btn">📞 +44 7904 005537</a></td>
+              <td><span class="clean-ok">✅ Inclus (Airbnb)</span></td>
+              <td><span class="slot-tight">⚡ Même jour : 10h00 → 16h00</span></td>
+              <td class="comment">5 couchages complets requis (dont canapé salon) · Voyageurs anglophones.</td>
             </tr>
 
-            <tr class="express">
-              <td><span class="badge-in">📥 2027-02-20 (16:00)</span></td>
-              <td><span class="badge-out">📤 2027-02-27 (10:00)</span></td>
+            <tr>
               <td>
-                <strong>Emilie Van Impe (Direct)</strong>
+                <div class="date-main">Sam. 20 févr. → Sam. 27 févr.</div>
+                <div class="date-sub">7 nuits · Arrivée 16h00 · Départ 10h00</div>
+              </td>
+              <td>
+                <div class="guest-name">Emilie Van Impe</div>
                 <span class="guests">🛏️ Famille Carnaval (jusqu'à 5 pers.)</span>
-                <span class="meta">Location Directe · 📞 +32 484 43 93 45</span>
+                <span class="meta">Location Directe · Belgique</span>
               </td>
-              <td><span class="clean-todo">🧾 À facturer / Option 50€</span></td>
-              <td><span class="tag-express">⚡ Rotation express 20/02 & 27/02</span></td>
-              <td class="comment">💬 Contrat direct (draps/serviettes compris · caution ménage 50€ + caution 500€) · Arrivée flexible annoncée ~12h-13h</td>
+              <td><a href="tel:+32484439345" class="phone-btn">📞 +32 484 43 93 45</a></td>
+              <td><span class="clean-todo">🧾 Option ménage 50 € sur place</span></td>
+              <td><span class="slot-tight">⚡ Même jour : 10h00 → 16h00</span></td>
+              <td class="comment">Draps & serviettes compris · Arrivée annoncée vers 12h–13h (bagages en cave si ménage en cours).</td>
             </tr>
 
-            <tr class="express">
-              <td><span class="badge-in">📥 2027-02-27 (16:00)</span></td>
-              <td><span class="badge-out">📤 2027-03-06 (10:00)</span></td>
+            <tr>
               <td>
-                <strong>Justine Breteaudeau (Centrale)</strong>
+                <div class="date-main">Sam. 27 févr. → Sam. 06 mars</div>
+                <div class="date-sub">7 nuits · Arrivée 16h00 · Départ 10h00</div>
+              </td>
+              <td>
+                <div class="guest-name">Justine Breteaudeau</div>
                 <span class="guests">🛏️ 4 adultes (4 pers.)</span>
-                <span class="meta">Centrale La Rosière · 📞 +33 6 77 91 89 22</span>
+                <span class="meta">Centrale La Rosière · Dossier 00067212</span>
               </td>
-              <td><span class="clean-todo">🧾 À facturer / Centrale</span></td>
-              <td><span class="tag-express">⚡ Rotation express 27/02 & 06/03</span></td>
-              <td class="comment">💬 Centrale La Rosière (Dossier 00067212) · Rotation express 27/02 (après Van Impe) et 06/03 (avant Chevallier)</td>
+              <td><a href="tel:+33677918922" class="phone-btn">📞 06 77 91 89 22</a></td>
+              <td><span class="clean-todo">🧾 Ménage à vérifier / Centrale</span></td>
+              <td><span class="slot-tight">⚡ Même jour : 10h00 → 15h00</span></td>
+              <td class="comment">Dossier Centrale La Rosière · Enchaînement le 06/03 avec Laura Chevallier (5 pers.).</td>
             </tr>
 
-            <tr class="express">
-              <td><span class="badge-in">📥 2027-03-06 (15:00)</span></td>
-              <td><span class="badge-out">📤 2027-03-13 (10:00)</span></td>
+            <tr>
               <td>
-                <strong>Laura Chevallier</strong>
-                <span class="guests">🛏️ 4 adultes, 1 enfant (5 pers. - Max)</span>
-                <span class="meta">Airbnb · 📞 +33 6 48 74 31 66</span>
+                <div class="date-main">Sam. 06 mars → Sam. 13 mars</div>
+                <div class="date-sub">7 nuits · Arrivée 15h00 · Départ 10h00</div>
               </td>
-              <td><span class="clean-ok">✅ Facturé (Airbnb 83€)</span></td>
-              <td><span class="tag-express">⚡ Rotation express 06/03</span></td>
-              <td class="comment">💬 Les Herbiers · 5 couchages complets · Rotation express après Justine Breteaudeau (06/03)</td>
+              <td>
+                <div class="guest-name">Laura Chevallier</div>
+                <span class="guests">🛏️ 4 adultes, 1 enfant (5 pers. Max)</span>
+                <span class="meta">Airbnb · Les Herbiers</span>
+              </td>
+              <td><a href="tel:+33648743166" class="phone-btn">📞 06 48 74 31 66</a></td>
+              <td><span class="clean-ok">✅ Inclus (Airbnb)</span></td>
+              <td><span class="slot-flex">🌿 Souple (fin de planning hiver)</span></td>
+              <td class="comment">5 couchages complets requis · Dernière rotation planifiée de la saison.</td>
             </tr>
           </tbody>
         </table>
       </div>
 
       <div class="note-box">
-        <strong>📌 Repères Appartement Le Rosina (Apt 004 · Niveau 0 / RDJ) :</strong><br/>
+        <strong>📌 Repères Appartement Le Rosina (Apt 004 · Rez-de-jardin) :</strong><br/>
         • <strong>Couchages (5 max) :</strong> 1 lit double 160 cm (chambre) + 1 lit superposé escamotable 2 places (hall d'entrée) + 1 canapé convertible (salon).<br/>
-        • <strong>Annexes :</strong> Cave privée juste à côté de l'appartement · Casier à skis sortie résidence · Place de parking couverte en face (porte accès garage début couloir avec bip).
+        • <strong>Annexes :</strong> Cave privée juste à côté de la porte (idéale si voyageurs arrivent avant 15h) · Casier à skis sortie résidence · Place de parking couverte en face (bip garage début couloir).
       </div>
     </div>
     <div style="background:#1C2430;color:#CBD5E1;text-align:center;padding:15px 20px;font-size:12px;border-top:2px solid #4E7A68;">
