@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Le Rosina — Appartement Pied des Pistes · La Rosière 1850</title>
+  <title>Le Rosina — Votre Compagnon de Séjour · La Rosière 1850</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
@@ -15,160 +15,248 @@
       --kurt-sage: #4E7A68;
       --kurt-sage-dark: #3D6354;
       --kurt-sage-soft: #E8F0EC;
+      --kurt-copper: #A65A17;
     }
     * { box-sizing: border-box; }
-    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--kurt-bg); color: var(--kurt-ink); margin: 0; padding: 20px; }
-    .container { max-width: 760px; margin: 0 auto; background: var(--kurt-surface); border-radius: 24px; overflow: hidden; border: 1px solid var(--kurt-border); box-shadow: 0 20px 44px rgba(28, 36, 48, 0.08); }
-    .hero { background: var(--kurt-ink); color: var(--kurt-bg); padding: 38px 30px; border-bottom: 4px solid var(--kurt-sage); }
-    .badge { display: inline-block; background: rgba(78, 122, 104, 0.25); color: var(--kurt-sage-soft); border: 1px solid rgba(78, 122, 104, 0.55); padding: 5px 13px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; margin-bottom: 12px; }
-    .hero h1 { font-family: 'Plus Jakarta Sans', sans-serif; margin: 0 0 6px; font-size: 1.95rem; font-weight: 800; letter-spacing: -0.02em; color: #FFFFFF; }
-    .hero p { margin: 0; color: #CBD5E1; font-size: 0.98rem; }
-    .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
-    .pill { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); color: var(--kurt-sage-soft); padding: 6px 13px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
-    .content { padding: 30px; }
-    .highlights { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 26px; }
-    @media (max-width: 560px) { .highlights { grid-template-columns: 1fr; } }
-    .card { background: var(--kurt-bg); border: 1px solid var(--kurt-border); border-radius: 18px; padding: 16px; text-align: center; }
-    .card-icon { font-size: 1.4rem; margin-bottom: 5px; }
-    .card-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.88rem; font-weight: 800; color: var(--kurt-ink); }
-    .card-sub { font-size: 0.76rem; color: var(--kurt-ink-muted); margin-top: 2px; }
-    .section { margin-top: 28px; }
-    .section h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.15rem; font-weight: 800; color: var(--kurt-ink); margin: 0 0 12px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--kurt-border); padding-bottom: 8px; }
-    .box-apt { background: var(--kurt-bg); border: 1px solid var(--kurt-border); padding: 18px 20px; border-radius: 18px; line-height: 1.72; font-size: 0.92rem; color: var(--kurt-ink); }
-    .box-apt ul { margin: 0; padding-left: 18px; }
-    .box-apt li { margin-bottom: 6px; }
-    .box-tips { background: var(--kurt-surface); border: 1px solid var(--kurt-border); padding: 18px 20px; border-radius: 18px; line-height: 1.68; font-size: 0.92rem; color: var(--kurt-ink); }
-    .box-tips h3 { font-family: 'Plus Jakarta Sans', sans-serif; margin: 14px 0 6px; font-size: 0.95rem; color: var(--kurt-sage-dark); }
-    .box-tips h3:first-child { margin-top: 0; }
-    .box-tips ul { margin: 0; padding-left: 18px; }
-    .box-tips li { margin-bottom: 5px; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--kurt-bg); color: var(--kurt-ink); margin: 0; padding: 16px; -webkit-font-smoothing: antialiased; }
+    .container { max-width: 760px; margin: 0 auto; background: var(--kurt-surface); border-radius: 26px; overflow: hidden; border: 1px solid var(--kurt-border); box-shadow: 0 22px 48px rgba(28, 36, 48, 0.08); }
+
+    /* Hero Luxe Épuré */
+    .hero { background: var(--kurt-ink); color: var(--kurt-bg); padding: 36px 28px 30px; border-bottom: 4px solid var(--kurt-sage); position: relative; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 6px; background: rgba(78, 122, 104, 0.22); color: var(--kurt-sage-soft); border: 1px solid rgba(78, 122, 104, 0.5); padding: 5px 12px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 14px; }
+    .hero h1 { font-family: 'Plus Jakarta Sans', sans-serif; margin: 0 0 6px; font-size: 1.95rem; font-weight: 800; letter-spacing: -0.025em; color: #FFFFFF; }
+    .hero p { margin: 0; color: #CBD5E1; font-size: 0.95rem; line-height: 1.5; }
+
+    /* Barre d'actions rapides mobile-first */
+    .quick-dock { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 22px; }
+    @media (max-width: 580px) { .quick-dock { grid-template-columns: repeat(2, 1fr); } }
+    .dock-btn { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); color: #FFFFFF; border-radius: 16px; padding: 12px 10px; text-align: center; text-decoration: none; cursor: pointer; transition: all 0.15s ease; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-family: inherit; }
+    .dock-btn:hover { background: var(--kurt-sage); border-color: var(--kurt-sage); transform: translateY(-1px); }
+    .dock-icon { font-size: 1.25rem; }
+    .dock-label { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.01em; }
+    .dock-sub { font-size: 0.66rem; color: #CBD5E1; }
+
+    /* Navigation par étapes de séjour */
+    .nav-tabs { display: flex; gap: 6px; padding: 14px 24px 0; background: var(--kurt-bg); border-bottom: 1px solid var(--kurt-border); overflow-x: auto; }
+    .nav-tab { padding: 10px 14px; border-radius: 14px 14px 0 0; border: 1px solid transparent; border-bottom: none; background: transparent; color: var(--kurt-ink-muted); font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.82rem; font-weight: 700; cursor: pointer; white-space: nowrap; transition: all 0.15s ease; }
+    .nav-tab.active { background: var(--kurt-surface); color: var(--kurt-ink); border-color: var(--kurt-border); margin-bottom: -1px; }
+
+    .content { padding: 26px 28px 32px; }
+    @media (max-width: 560px) { .content { padding: 20px 18px 26px; } }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .section-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 1.08rem; font-weight: 800; color: var(--kurt-ink); margin: 0 0 14px; display: flex; align-items: center; gap: 8px; }
+
+    /* Cartes parcours arrivée / logistique */
+    .step-list { display: flex; flex-direction: column; gap: 12px; }
+    .step-card { background: var(--kurt-bg); border: 1px solid var(--kurt-border); border-radius: 18px; padding: 16px 18px; display: flex; gap: 14px; align-items: flex-start; }
+    .step-num { width: 28px; height: 28px; border-radius: 10px; background: var(--kurt-ink); color: #FFFFFF; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 0.8rem; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+    .step-body h3 { font-family: 'Plus Jakarta Sans', sans-serif; margin: 0 0 4px; font-size: 0.93rem; font-weight: 800; color: var(--kurt-ink); }
+    .step-body p { margin: 0; font-size: 0.86rem; color: var(--kurt-ink-muted); line-height: 1.58; }
+
+    /* Carte Wi-Fi & Infos Pratiques */
+    .wifi-banner { margin-top: 18px; background: var(--kurt-sage-soft); border: 1px solid rgba(78, 122, 104, 0.35); border-radius: 18px; padding: 16px 18px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .wifi-meta { font-size: 0.86rem; line-height: 1.6; }
+    .mono-pill { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: #FFFFFF; border: 1px solid var(--kurt-border); padding: 2px 9px; border-radius: 8px; font-weight: 700; color: var(--kurt-sage-dark); }
+    .btn-sage { background: var(--kurt-sage); color: #FFFFFF; border: none; border-radius: 12px; padding: 10px 15px; font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: background 0.15s ease; }
+    .btn-sage:hover { background: var(--kurt-sage-dark); }
+
+    /* Filtres Gastronomie */
+    .filter-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .filter-pill { padding: 7px 13px; border-radius: 999px; border: 1px solid var(--kurt-border); background: var(--kurt-bg); color: var(--kurt-ink-muted); font-size: 0.78rem; font-weight: 700; cursor: pointer; transition: all 0.15s ease; }
+    .filter-pill.active { background: var(--kurt-ink); color: #FFFFFF; border-color: var(--kurt-ink); }
+    .resto-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+    .resto-card { background: var(--kurt-bg); border: 1px solid var(--kurt-border); border-radius: 16px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .resto-tag { display: inline-block; font-size: 0.68rem; font-weight: 800; padding: 2px 8px; border-radius: 6px; background: var(--kurt-sage-soft); color: var(--kurt-sage-dark); margin-bottom: 4px; }
+    .resto-name { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 0.94rem; color: var(--kurt-ink); margin: 0 0 3px; }
+    .resto-desc { font-size: 0.83rem; color: var(--kurt-ink-muted); margin: 0; line-height: 1.5; }
+
+    /* Services & Réservations */
     .links-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
     @media (max-width: 560px) { .links-grid { grid-template-columns: 1fr; } }
-    .link-btn { display: flex; align-items: center; justify-content: space-between; background: var(--kurt-bg); border: 1px solid var(--kurt-border); color: var(--kurt-ink); text-decoration: none; padding: 12px 15px; border-radius: 14px; font-size: 0.85rem; font-weight: 700; transition: all 0.15s ease; }
+    .link-btn { display: flex; align-items: center; justify-content: space-between; background: var(--kurt-bg); border: 1px solid var(--kurt-border); color: var(--kurt-ink); text-decoration: none; padding: 13px 15px; border-radius: 15px; font-size: 0.84rem; font-weight: 700; transition: all 0.15s ease; }
     .link-btn:hover { background: var(--kurt-sage); border-color: var(--kurt-sage); color: #FFFFFF; }
-    .arrow { font-size: 0.95rem; color: var(--kurt-sage); font-weight: 800; }
     .link-btn:hover .arrow { color: #FFFFFF; }
-    .box-loc { background: var(--kurt-bg); border-left: 4px solid var(--kurt-sage); padding: 16px 18px; border-radius: 0 16px 16px 0; line-height: 1.68; font-size: 0.92rem; color: var(--kurt-ink); }
-    .wifi-card { background: var(--kurt-sage-soft); border: 1px solid rgba(78, 122, 104, 0.35); border-radius: 18px; padding: 18px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; color: var(--kurt-ink); }
-    .wifi-info { font-size: 0.9rem; color: var(--kurt-ink); line-height: 1.65; }
-    .wifi-code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; background: #FFFFFF; border: 1px solid var(--kurt-border); padding: 3px 10px; border-radius: 8px; font-weight: 700; color: var(--kurt-sage-dark); }
-    .wifi-btn { background: var(--kurt-sage); color: #FFFFFF; border: none; border-radius: 12px; padding: 10px 15px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
-    .wifi-btn:hover { background: var(--kurt-sage-dark); }
-    .footer { text-align: center; padding: 22px 20px; font-size: 0.82rem; color: #CBD5E1; background: var(--kurt-ink); border-top: 2px solid var(--kurt-sage); }
-    .kurt-badge { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid rgba(78, 122, 104, 0.55); color: #F7F6F2; font-size: 0.76rem; font-weight: 600; text-decoration: none; transition: all 0.15s ease; }
-    .kurt-badge:hover { background: rgba(78, 122, 104, 0.25); border-color: var(--kurt-sage); }
+    .arrow { color: var(--kurt-sage); font-weight: 800; }
+
+    /* Checklist Départ Interactive */
+    .check-item { display: flex; align-items: center; gap: 12px; padding: 13px 15px; background: var(--kurt-bg); border: 1px solid var(--kurt-border); border-radius: 15px; margin-bottom: 8px; cursor: pointer; font-size: 0.87rem; font-weight: 600; transition: all 0.15s ease; }
+    .check-item input { width: 18px; height: 18px; accent-color: var(--kurt-sage); cursor: pointer; }
+    .check-item.checked { background: var(--kurt-sage-soft); border-color: rgba(78, 122, 104, 0.4); color: var(--kurt-sage-dark); text-decoration: line-through; }
+
+    .footer { text-align: center; padding: 22px 20px; font-size: 0.8rem; color: #CBD5E1; background: var(--kurt-ink); border-top: 2px solid var(--kurt-sage); }
+    .kurt-badge { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; padding: 6px 14px; border-radius: 999px; background: rgba(255,255,255,0.06); border: 1px solid rgba(78, 122, 104, 0.55); color: #F7F6F2; font-size: 0.75rem; font-weight: 600; }
     .kurt-dot { width: 18px; height: 18px; border-radius: 6px; background: var(--kurt-sage); color: #FFFFFF; font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 0.72rem; display: inline-flex; align-items: center; justify-content: center; }
   </style>
 </head>
 <body>
   <div class="container">
+    <!-- Hero & Actions Immédiates -->
     <div class="hero">
-      <div class="badge">LA ROSIÈRE 1850 · DOMAINE FRANCO-ITALIEN SAN BERNARDO</div>
-      <h1>Appartement Le Rosina 🏔️</h1>
-      <p>T2 chaleureux 5 couchages · Rez-de-jardin & terrasse au pied des pistes</p>
-      <div class="pills">
-        <span class="pill">🛏️ 5 couchages</span>
-        <span class="pill">🎿 Skis aux pieds</span>
-        <span class="pill">🚗 Parking couvert</span>
-        <span class="pill">📶 Wi-Fi Fibre</span>
+      <div class="eyebrow">🏔️ La Rosière 1850 · Espace San Bernardo</div>
+      <h1>Bienvenue au Rosina</h1>
+      <p>Votre guide digital de séjour · Résidence Le Valaisan 1, Apt 004 (Rez-de-jardin)</p>
+
+      <div class="quick-dock">
+        <a href="https://www.google.com/maps/search/?api=1&query=147+Rue+des+Bouquetins+73700+Montvalezan" target="_blank" rel="noopener noreferrer" class="dock-btn">
+          <span class="dock-icon">📍</span>
+          <span class="dock-label">Itinéraire GPS</span>
+          <span class="dock-sub">147 Rue des Bouquetins</span>
+        </a>
+        <button type="button" onclick="copyWifiPass()" class="dock-btn">
+          <span class="dock-icon">📶</span>
+          <span class="dock-label" id="dockWifiLabel">Wi-Fi en 1 clic</span>
+          <span class="dock-sub">Le_Rosina_WiFi</span>
+        </button>
+        <a href="https://www.larosiere.ski/plan-des-pistes-interactif/" target="_blank" rel="noopener noreferrer" class="dock-btn">
+          <span class="dock-icon">🎿</span>
+          <span class="dock-label">Pistes & Neige</span>
+          <span class="dock-sub">France ↔ Italie</span>
+        </a>
+        <a href="mailto:lerosinalarosiere@gmail.com?subject=Séjour%20Le%20Rosina" class="dock-btn">
+          <span class="dock-icon">💬</span>
+          <span class="dock-label">Assistance</span>
+          <span class="dock-sub">Contact direct</span>
+        </a>
       </div>
+    </div>
+
+    <!-- Onglets Parcours Voyageur -->
+    <div class="nav-tabs">
+      <button type="button" class="nav-tab active" onclick="openGuestTab('arrivee', this)">🔑 Arrivée & Accès</button>
+      <button type="button" class="nav-tab" onclick="openGuestTab('tables', this)">🍽️ Tables France & Italie</button>
+      <button type="button" class="nav-tab" onclick="openGuestTab('station', this)">⛷️ Forfaits & Services</button>
+      <button type="button" class="nav-tab" onclick="openGuestTab('depart', this)">✅ Check-out (10h00)</button>
     </div>
 
     <div class="content">
-      <div class="highlights">
-        <div class="card">
-          <div class="card-icon">🎿</div>
-          <div class="card-title">Casier & Cave</div>
-          <div class="card-sub">Casier sortie pistes + cave à côté</div>
-        </div>
-        <div class="card">
-          <div class="card-icon">🛏️</div>
-          <div class="card-title">3 espaces nuit</div>
-          <div class="card-sub">Chambre 160 + coin nuit + séjour</div>
-        </div>
-        <div class="card">
-          <div class="card-icon">🚗</div>
-          <div class="card-title">Parking couvert</div>
-          <div class="card-sub">Accès direct début couloir (bip)</div>
-        </div>
-      </div>
-
-      <div class="section">
-        <h2>🏠 L'appartement en détail</h2>
-        <div class="box-apt">
-          <ul>
-            <li><strong>T2 chaleureux de 30 m²</strong> en rez-de-jardin avec terrasse exposée plein sud au pied des pistes.</li>
-            <li><strong>Chambre indépendante :</strong> lit double 160 cm avec salle de bain privative.</li>
-            <li><strong>Hall d'entrée :</strong> lit superposé escamotable (2 couchages) + WC séparés en face.</li>
-            <li><strong>Salon-séjour lumineux :</strong> canapé convertible (1 couchage) + salle d'eau avec douche.</li>
-            <li><strong>Cuisine équipée :</strong> lave-vaisselle, réfrigérateur, plaques, micro-ondes, cafetière, bouilloire, grille-pain & Wi-Fi fibre.</li>
-            <li><strong>Annexes ultra-pratiques :</strong> cave privative juste à côté de la porte (chaussures de ski & valises), casier à skis à la sortie de la résidence et place de parking couverte accessible en début de couloir (bip fourni).</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="section">
-        <h2>📶 Accès Wi-Fi Gratuit</h2>
-        <div class="wifi-card">
-          <div class="wifi-info">
-            <div><strong>Réseau (SSID) :</strong> <span class="wifi-code">Le_Rosina_WiFi</span></div>
-            <div><strong>Mot de passe :</strong> <span id="wifiPassVal" class="wifi-code">Communiqué avant votre arrivée</span></div>
+      <!-- PANEL 1 : ARRIVÉE & LOGISTIQUE -->
+      <div id="panel-arrivee" class="tab-panel active">
+        <h2 class="section-title">🔑 Votre installation sans stress</h2>
+        <div class="step-list">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <div class="step-body">
+              <h3>Stationnement couvert & Bip garage</h3>
+              <p>Votre place réservée se situe <strong>juste en face de l'appartement</strong>. La porte d'accès au garage couvert se trouve tout au début du couloir (ouverture avec le bip remis à votre arrivée).</p>
+            </div>
           </div>
-          <button type="button" class="wifi-btn" onclick="copyWifiPass()">📋 Copier</button>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <div class="step-body">
+              <h3>Appartement 004 (Rez-de-jardin plein sud)</h3>
+              <p>Entrée de plain-pied en rez-de-jardin. Vous disposez d'une chambre double (160 cm) avec salle de bain privative, d'un coin nuit avec lits superposés escamotables dans l'entrée, d'un salon avec canapé convertible, d'une salle d'eau et de WC séparés.</p>
+            </div>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <div class="step-body">
+              <h3>Cave privée & Casier à skis</h3>
+              <p><strong>La cave privative</strong> est située juste à côté de la porte de l'appartement : idéale pour stocker vos valises et chaussures de ski. <strong>Votre casier à skis</strong> se trouve directement à la sortie de la résidence vers les pistes.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="wifi-banner">
+          <div class="wifi-meta">
+            <div><strong>📶 Réseau Wi-Fi Fibre :</strong> <span class="mono-pill">Le_Rosina_WiFi</span></div>
+            <div><strong>🔑 Mot de passe :</strong> <span id="wifiPassVal" class="mono-pill">Communiqué avant votre arrivée</span></div>
+          </div>
+          <button type="button" class="btn-sage" onclick="copyWifiPass()">📋 Copier le code</button>
         </div>
       </div>
 
-      <div class="section">
-        <h2>🍽️ Nos Bonnes Tables (France & Italie · Midi & Soir)</h2>
-        <div class="box-tips">
-          <h3>🇮🇹 Côté Italie (La Thuile — Skis aux pieds)</h3>
-          <ul>
-            <li><strong>Chalet Eden :</strong> Institution incontournable sur les pistes italiennes, ambiance chalet alpin, pâtes fraîches et viandes grillées.</li>
-            <li><strong>Lo Tata :</strong> Refuge authentique et chaleureux côté La Thuile, cuisine valdôtaine généreuse (polenta, spécialités locales).</li>
-            <li><strong>Maison Blanche / Ristorante Les Granges :</strong> Très belles adresses italiennes accessibles à ski pour une pause gourmande au soleil.</li>
-          </ul>
-
-          <h3>🇫🇷 Côté France (La Rosière — Sur les pistes le midi)</h3>
-          <ul>
-            <li><strong>La Traversette :</strong> Terrasse panoramique plein sud, ambiance simple, conviviale et vue exceptionnelle sur la vallée.</li>
-            <li><strong>L'Antigel :</strong> Adresse haut de gamme directement sur les pistes, cadre chic, carte soignée et terrasse d'altitude idéale pour un beau déjeuner ski.</li>
-          </ul>
-
-          <h3>🌙 Le soir à La Rosière (Gastronomie & Tables de charme)</h3>
-          <ul>
-            <li><strong>La Table des Vignerons :</strong> Cuisine raffinée et accords mets-vins remarquables, parfait pour un dîner gastronomique.</li>
-            <li><strong>L'Ancolie :</strong> Cuisine créative et produits de montagne travaillés avec finesse.</li>
-            <li><strong>Le Genépi :</strong> Table savoyarde élégante et chaleureuse au cœur de la station.</li>
-          </ul>
+      <!-- PANEL 2 : CARNET GASTRONOMIQUE -->
+      <div id="panel-tables" class="tab-panel">
+        <h2 class="section-title">🍽️ Nos adresses coup de cœur</h2>
+        <div class="filter-row">
+          <button type="button" class="filter-pill active" onclick="filterRestos('ALL', this)">Toutes les tables</button>
+          <button type="button" class="filter-pill" onclick="filterRestos('ITALIE', this)">🇮🇹 Pistes Italie (La Thuile)</button>
+          <button type="button" class="filter-pill" onclick="filterRestos('FRANCE', this)">🇫🇷 Pistes France (Midi)</button>
+          <button type="button" class="filter-pill" onclick="filterRestos('SOIR', this)">🌙 Le Soir en Station</button>
+        </div>
+        <div class="resto-grid" id="restoGrid">
+          <div class="resto-card" data-cat="ITALIE">
+            <div>
+              <span class="resto-tag">🇮🇹 LA THUILE · SKIS AUX PIEDS</span>
+              <h3 class="resto-name">Chalet Eden</h3>
+              <p class="resto-desc">Institution incontournable côté italien. Ambiance chalet alpin chaleureuse, pâtes fraîches maison et viandes grillées au feu de bois.</p>
+            </div>
+          </div>
+          <div class="resto-card" data-cat="ITALIE">
+            <div>
+              <span class="resto-tag">🇮🇹 LA THUILE · REFUGE AUTHENTIQUE</span>
+              <h3 class="resto-name">Lo Tata</h3>
+              <p class="resto-desc">Cuisine valdôtaine généreuse et conviviale (polenta crémeuse, charcuteries et fromages de montagne) sur les pistes italiennes.</p>
+            </div>
+          </div>
+          <div class="resto-card" data-cat="ITALIE">
+            <div>
+              <span class="resto-tag">🇮🇹 LA THUILE · PAUSE SOLEIL</span>
+              <h3 class="resto-name">Maison Blanche / Ristorante Les Granges</h3>
+              <p class="resto-desc">Très belles adresses italiennes accessibles directement à ski pour un déjeuner ensoleillé côté Val d'Aoste.</p>
+            </div>
+          </div>
+          <div class="resto-card" data-cat="FRANCE">
+            <div>
+              <span class="resto-tag">🇫🇷 LA ROSIÈRE · TERRASSE PANORAMIQUE</span>
+              <h3 class="resto-name">La Traversette</h3>
+              <p class="resto-desc">Terrasse plein sud avec vue exceptionnelle sur la vallée de la Tarentaise. Esprit simple, rapide et convivial entre deux descentes.</p>
+            </div>
+          </div>
+          <div class="resto-card" data-cat="FRANCE">
+            <div>
+              <span class="resto-tag">🇫🇷 LA ROSIÈRE · CHIC D'ALTITUDE</span>
+              <h3 class="resto-name">L'Antigel</h3>
+              <p class="resto-desc">Adresse haut de gamme directement sur les pistes : cadre soigné, carte raffinée et belle terrasse d'altitude.</p>
+            </div>
+          </div>
+          <div class="resto-card" data-cat="SOIR">
+            <div>
+              <span class="resto-tag">🌙 LE SOIR · GASTRONOMIE & VINS</span>
+              <h3 class="resto-name">La Table des Vignerons</h3>
+              <p class="resto-desc">Cuisine fine et accords mets-vins remarquables. Idéal pour un dîner d'exception au cœur de La Rosière (réservation conseillée).</p>
+            </div>
+          </div>
+          <div class="resto-card" data-cat="SOIR">
+            <div>
+              <span class="resto-tag">🌙 LE SOIR · TABLE DE CHARME</span>
+              <h3 class="resto-name">L'Ancolie & Le Genépi</h3>
+              <p class="resto-desc">Deux valeurs sûres du soir : cuisine créative de montagne à L'Ancolie, et spécialités savoyardes élégantes au Genépi.</p>
+            </div>
+          </div>
         </div>
       </div>
 
-      <div class="section">
-        <h2>🔗 Réservations & Activités en un clic</h2>
+      <!-- PANEL 3 : FORFAITS, LINGE & EXPÉRIENCES -->
+      <div id="panel-station" class="tab-panel">
+        <h2 class="section-title">⛷️ Préparez vos journées en 1 clic</h2>
         <div class="links-grid">
-          <a href="https://www.larosiere.ski/" target="_blank" rel="noopener noreferrer" class="link-btn"><span>🎿 Forfaits Ski Espace San Bernardo</span><span class="arrow">↗</span></a>
+          <a href="https://www.larosiere.ski/" target="_blank" rel="noopener noreferrer" class="link-btn"><span>🎿 Forfaits Espace San Bernardo</span><span class="arrow">↗</span></a>
           <a href="https://www.esf-larosiere.com/" target="_blank" rel="noopener noreferrer" class="link-btn"><span>⛷️ Cours de Ski ESF La Rosière</span><span class="arrow">↗</span></a>
           <a href="https://evolution2.com/la-rosiere" target="_blank" rel="noopener noreferrer" class="link-btn"><span>🏂 Ski & Snowboard Évolution 2</span><span class="arrow">↗</span></a>
-          <a href="https://originalps.com/" target="_blank" rel="noopener noreferrer" class="link-btn"><span>🏔️ Hors-piste & Guide Privé Origin Alpes</span><span class="arrow">↗</span></a>
-          <a href="https://www.larosiere.net/experiences/" target="_blank" rel="noopener noreferrer" class="link-btn"><span>🎢 Luge X-Treme & Activités Station</span><span class="arrow">↗</span></a>
-          <a href="https://www.larosiere.net/" target="_blank" rel="noopener noreferrer" class="link-btn"><span>🧊 Patinoire, Cinéma & Bien-Être</span><span class="arrow">↗</span></a>
-          <a href="https://reservation.larosiere.net/sarl-patte-blanche.html" target="_blank" rel="noopener noreferrer" class="link-btn"><span>🧺 Location Draps & Linge Patte Blanche</span><span class="arrow">↗</span></a>
+          <a href="https://originalps.com/" target="_blank" rel="noopener noreferrer" class="link-btn"><span>🏔️ Hors-piste & Guide Origin Alpes</span><span class="arrow">↗</span></a>
+          <a href="https://reservation.larosiere.net/sarl-patte-blanche.html" target="_blank" rel="noopener noreferrer" class="link-btn"><span>🧺 Draps & Linge (Patte Blanche)</span><span class="arrow">↗</span></a>
+          <a href="https://www.larosiere.net/experiences/" target="_blank" rel="noopener noreferrer" class="link-btn"><span>🎢 Luge X-Treme, Spa & Cinéma</span><span class="arrow">↗</span></a>
         </div>
       </div>
 
-      <div class="section">
-        <h2>📍 Emplacement & Accès</h2>
-        <div class="box-loc">
-          <strong>Résidence Le Valaisan 1 — Appartement 004 (Rez-de-jardin)</strong><br/>
-          147 Rue des Bouquetins, 73700 Montvalezan — La Rosière 1850<br/><br/>
-          • <strong>Parking couvert :</strong> place réservée en face de l'appartement (porte d'accès au garage située tout au début du couloir, ouverture par bip).<br/>
-          • <strong>Rangements ski & bagages :</strong> cave privée juste à côté de l'appartement (chaussures de ski et valises) + casier à skis directement à la sortie de la résidence vers les pistes.
-        </div>
+      <!-- PANEL 4 : CHECK-OUT INTERACTIF -->
+      <div id="panel-depart" class="tab-panel">
+        <h2 class="section-title">✅ Avant votre départ (10h00 maximum)</h2>
+        <p style="font-size:0.86rem;color:#475569;margin-top:0;margin-bottom:14px;">Cochez chaque étape avant de reprendre la route :</p>
+        <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" /> Vider le lave-vaisselle et ranger la vaisselle propre</label>
+        <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" /> Déposer les poubelles et le tri sélectif aux conteneurs de la résidence</label>
+        <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" /> Récupérer l'ensemble de vos affaires dans le casier à skis et la cave</label>
+        <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" /> Fermer les volets / baies vitrées et baisser les radiateurs sur position éco</label>
+        <label class="check-item" onclick="toggleCheck(this)"><input type="checkbox" /> Déposer le bip du garage et les clés selon les consignes de la conciergerie</label>
       </div>
     </div>
 
+    <!-- Pied de page avec signature KurtAI -->
     <div class="footer">
-      <div>Appartement Le Rosina · La Rosière 1850 (73700 Montvalezan) · Contact : lerosinalarosiere@gmail.com</div>
+      <div>Appartement Le Rosina · La Rosière 1850 (73700 Montvalezan) · Excellent séjour sur les pistes !</div>
       <div>
         <span class="kurt-badge">
           <span class="kurt-dot">K</span>
@@ -179,6 +267,29 @@
   </div>
 
   <script>
+    function openGuestTab(name, btn) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(b => b.classList.remove('active'));
+      var panel = document.getElementById('panel-' + name);
+      if (panel) panel.classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    function filterRestos(cat, btn) {
+      document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('#restoGrid .resto-card').forEach(card => {
+        card.style.display = (cat === 'ALL' || card.dataset.cat === cat) ? 'flex' : 'none';
+      });
+    }
+
+    function toggleCheck(label) {
+      var cb = label.querySelector('input');
+      setTimeout(function() {
+        label.classList.toggle('checked', cb && cb.checked);
+      }, 10);
+    }
+
     function copyWifiPass() {
       var el = document.getElementById('wifiPassVal');
       if (!el) return;
@@ -188,8 +299,11 @@
       ta.select();
       document.execCommand('copy');
       document.body.removeChild(ta);
-      var btn = document.querySelector('.wifi-btn');
-      if (btn) { btn.textContent = '✅ Copié !'; setTimeout(function(){ btn.textContent = '📋 Copier'; }, 2200); }
+      var dockLbl = document.getElementById('dockWifiLabel');
+      if (dockLbl) {
+        dockLbl.textContent = '✅ Code copié !';
+        setTimeout(function() { dockLbl.textContent = 'Wi-Fi en 1 clic'; }, 2200);
+      }
     }
   </script>
 </body>
